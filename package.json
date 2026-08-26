@@ -1,0 +1,16 @@
+{
+  "name": "gamthan-diary",
+  "version": "2.0.0",
+  "private": true,
+  "description": "감탄일기 v2 — 온기동행 감탄위크 마라톤 개선 프로토타입",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  }
+}
