@@ -3,7 +3,7 @@
 온기동행 감탄위크 마라톤 시스템 개선안을 클릭해서 확인할 수 있는 프로토타입입니다.
 발표 자료(`감탄위크_시스템_진단과_개선방향.pptx`)의 개선 1~5를 실제 화면으로 구현했습니다.
 
-**Next.js 15 · React 19 · 외부 서비스 의존 없음**
+**Next.js 16 · React 19 · 외부 서비스 의존 없음**
 
 > 데이터는 브라우저 메모리에만 있고 새로고침하면 처음으로 돌아갑니다.
 > 화면의 이름과 전화번호는 전부 가상 데이터이며, 실제 참가자 정보가 아닙니다.
@@ -37,6 +37,22 @@ git push -u origin main
 npx vercel        # 미리보기 주소
 npx vercel --prod # 정식 주소
 ```
+
+### 배포가 실패하면 먼저 볼 것
+
+Vercel은 알려진 보안 취약점이 있는 Next.js 버전의 배포를 막습니다.
+빌드 로그에 `✓ Compiled successfully`가 찍혔는데도 `Deployment failed with error`가 나오면
+로그 위쪽의 `npm warn deprecated next@...` 줄을 확인하세요.
+
+```bash
+npm audit                 # 취약점 확인 — 0 vulnerabilities 여야 합니다
+npm install next@latest react@latest react-dom@latest
+npx fix-react2shell-next  # CVE-2025-66478 자동 점검·수정 도구
+```
+
+`package.json`의 버전에 `^`를 붙여두면 이후 보안 패치가 자동으로 들어옵니다.
+빌드 로그의 `npm warn allow-scripts sharp@...` 경고는 이미지 최적화용 패키지에 관한 것으로,
+이 프로젝트는 `next/image`를 쓰지 않아 무시해도 됩니다.
 
 ### 시연 중에는 검색 노출을 막아둔 상태입니다
 

@@ -143,7 +143,7 @@ function ParticipantHome({ person, entries, st, today, onWrite, onOut }) {
 
       <div className="card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-          <b style={{ fontSize: 17 }}>{s.counted} / {person.days}일</b>
+          <b style={{ fontSize: 17 }}>{Math.min(s.counted, person.days)} / {person.days}일</b>
           <span style={{ color: "var(--ink2)", fontSize: 14 }}>{s.pct}%</span>
         </div>
         <div className="bar"><i style={{ width: s.pct + "%" }} /></div>
